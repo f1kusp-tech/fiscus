@@ -107,16 +107,38 @@ web → api-gateway → auth | user | ledger | budget | analytics | notification
 
 ## Переменные окружения
 
-Скопируйте `.env.example` в `.env`. Основные переменные:
+Скопируйте `.env.example` в `.env` (`make init`). Docker Compose подставляет:
 
 | Переменная | Описание |
 |------------|----------|
 | `JWT_SECRET` | Секрет подписи JWT (обязательно сменить в production) |
 | `INTERNAL_SERVICE_SECRET` | Секрет межсервисных вызовов |
-| `POSTGRES_*` | Подключение к PostgreSQL |
-| `KAFKA_BROKERS` | Брокеры Kafka |
+| `JWT_ACCESS_TTL` / `JWT_REFRESH_TTL` | Время жизни токенов |
+| `RATE_LIMIT_RPM` | Лимит запросов на gateway |
 
-> **Важно:** значения по умолчанию в `docker-compose.yml` и `.env.example` предназначены только для локальной разработки. Не используйте их в production.
+> **Важно:** пароли `fiscus:fiscus` в `docker-compose.yml` — только для локальной разработки.
+
+## Личные данные и GitHub
+
+В репозитории **нет**:
+- дампов PostgreSQL / Redis;
+- seed-скриптов с пользователями;
+- файла `.env` (в `.gitignore`).
+
+Миграции создают только пустые таблицы. Тестовые аккаунты появляются при локальной регистрации и хранятся в Docker-томе `postgres_data` на вашей машине — **он не попадает в git**.
+
+Перед публикацией убедитесь:
+
+```bash
+git status          # .env не должен быть в списке
+git check-ignore -v .env
+```
+
+Чтобы удалить локальные данные БД:
+
+```bash
+docker compose down -v
+```
 
 ## Структура репозитория
 

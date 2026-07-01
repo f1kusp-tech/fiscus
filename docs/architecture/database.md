@@ -202,4 +202,4 @@ services/ledger-service/
 migrate -path ./migrations -database "$DATABASE_URL" up
 ```
 
-SQL-файлы в `docs/architecture/schemas/` — **референс-схемы** для документации; при реализации копируются в migrations сервисов.
+Актуальные SQL-схемы — в `services/<service>/migrations/`. В репозитории нет дампов БД и seed-данных пользователей.

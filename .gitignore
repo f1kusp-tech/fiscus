@@ -26,5 +26,11 @@ Thumbs.db
 *.log
 tmp/
 
-# Docker local data
+# Database dumps (never commit)
+*.dump
+*.sql.gz
+backup/
 postgres-data/
+
+# Docker local volumes (data lives outside repo; listed for clarity)
+# Volume name in compose: postgres_data

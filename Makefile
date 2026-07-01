@@ -1,4 +1,4 @@
-.PHONY: up down build logs migrate-auth migrate-user test tidy web-dev init
+.PHONY: up down build logs test tidy web-dev init
 
 init:
 	cp -n .env.example .env || true
