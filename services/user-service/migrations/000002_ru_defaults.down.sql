@@ -1,0 +1,3 @@
+ALTER TABLE profiles ALTER COLUMN timezone SET DEFAULT 'UTC';
+ALTER TABLE profiles ALTER COLUMN default_currency SET DEFAULT 'USD';
+ALTER TABLE profiles ALTER COLUMN locale SET DEFAULT 'en';

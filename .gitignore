@@ -1,0 +1,30 @@
+# Environment (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Go
+*.exe
+*.test
+bin/
+coverage.out
+coverage.html
+
+# Frontend
+web/node_modules/
+web/dist/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs & temp
+*.log
+tmp/
+
+# Docker local data
+postgres-data/
