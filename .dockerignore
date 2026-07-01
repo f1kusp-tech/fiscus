@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+**/*.md
+docs/
+web/node_modules
+web/dist
+**/*_test.go
+coverage.out
+.idea
+.vscode
+*.log
+postgres-data

@@ -4,6 +4,8 @@ SaaS-платформа для управления личными финанс�
 
 Микросервисная архитектура на Go, React-интерфейс, Kafka для асинхронных событий.
 
+**Платформы:** Linux, macOS, Windows (Docker Desktop + WSL2 рекомендуется на Windows).
+
 ## Возможности
 
 - Регистрация и авторизация (JWT + refresh tokens)
@@ -26,15 +28,29 @@ SaaS-платформа для управления личными финанс�
 
 ## Требования
 
-- Docker и Docker Compose
-- Для локальной разработки: Go 1.23+, Node.js 22+
+| Инструмент | Версия | Зачем |
+|------------|--------|-------|
+| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | актуальная | Запуск всего стека |
+| [Node.js](https://nodejs.org/) | 20+ | Скрипты `npm run`, frontend |
+| [Go](https://go.dev/) | 1.23+ | Локальная разработка backend (опционально) |
+
+На **Windows** рекомендуется [WSL2](https://learn.microsoft.com/windows/wsl/) + Docker Desktop с бэкендом WSL — так же, как на Linux.
 
 ## Быстрый старт
+
+Клонируйте репозиторий и поднимите стек одной из команд (эквивалентны):
 
 ```bash
 git clone https://github.com/<your-org>/fiscus.git
 cd fiscus
-cp .env.example .env
+npm run init
+npm run up
+```
+
+или с Make (Linux/macOS/Git Bash):
+
+```bash
+make init
 make up
 ```
 
@@ -48,6 +64,21 @@ make up
 Создайте аккаунт на http://localhost:3000/register  
 Пароль: минимум 8 символов, буквы и цифры (например `Test1234!`).
 
+### Windows (PowerShell)
+
+```powershell
+git clone https://github.com/<your-org>/fiscus.git
+cd fiscus
+npm run init
+npm run up
+```
+
+Если `npm` недоступен, скопируйте env вручную: `Copy-Item .env.example .env`, затем `docker compose up -d --build`.
+
+### macOS
+
+Те же команды `npm run init && npm run up`. Убедитесь, что Docker Desktop запущен.
+
 ## Разработка
 
 ### Backend
@@ -55,32 +86,46 @@ make up
 ```bash
 go build ./...
 go test ./...
+# или
+npm run build:go
+npm test
 ```
 
-Интеграционный тест seed категорий (опционально):
+Интеграционный тест seed категорий (стек должен быть запущен):
 
 ```bash
+# Linux / macOS / Git Bash
 DATABASE_URL='postgres://fiscus:fiscus@localhost:5432/fiscus_ledger?sslmode=disable' \
   go test ./services/ledger-service/internal/repository/ -run TestSeedDefaultCategories -v
+```
+
+```powershell
+# Windows PowerShell
+$env:DATABASE_URL='postgres://fiscus:fiscus@localhost:5432/fiscus_ledger?sslmode=disable'
+go test ./services/ledger-service/internal/repository/ -run TestSeedDefaultCategories -v
 ```
 
 ### Frontend
 
 ```bash
-make web-dev
+npm run web:dev
 ```
 
-Vite проксирует `/api` → `http://localhost:8080`.
+Vite проксирует `/api` → `http://127.0.0.1:8080` (API gateway из Docker).
 
 ### Полезные команды
 
-```bash
-make up      # поднять стек
-make down    # остановить
-make build   # пересобрать образы
-make logs    # логи всех сервисов
-make tidy    # go mod tidy
-```
+| npm | make | Действие |
+|-----|------|----------|
+| `npm run up` | `make up` | Поднять стек |
+| `npm run down` | `make down` | Остановить |
+| `npm run down:volumes` | `make down-volumes` | Остановить и удалить данные БД |
+| `npm run build` | `make build` | Пересобрать образы |
+| `npm run logs` | `make logs` | Логи |
+| `npm run web:dev` | `make web-dev` | Frontend dev-сервер |
+| `npm run tidy` | `make tidy` | `go mod tidy` |
+
+Скрипты в `scripts/` используют Node.js и работают одинаково на всех ОС (в т.ч. вызывают `docker compose` или `docker-compose`).
 
 ## Архитектура
 
@@ -107,7 +152,7 @@ web → api-gateway → auth | user | ledger | budget | analytics | notification
 
 ## Переменные окружения
 
-Скопируйте `.env.example` в `.env` (`make init`). Docker Compose подставляет:
+Скопируйте `.env.example` в `.env` (`npm run init` или `make init`). Docker Compose подставляет:
 
 | Переменная | Описание |
 |------------|----------|
@@ -137,7 +182,8 @@ git check-ignore -v .env
 Чтобы удалить локальные данные БД:
 
 ```bash
-docker compose down -v
+npm run down:volumes
+# или: docker compose down -v
 ```
 
 ## Структура репозитория
@@ -147,10 +193,12 @@ fiscus/
 ├── services/          # микросервисы (Go)
 ├── pkg/               # общие пакеты
 ├── web/               # React frontend
+├── scripts/           # кроссплатформенные dev-скрипты (Node)
 ├── deploy/            # init-скрипты (PostgreSQL)
 ├── docs/architecture/ # схемы и описание
 ├── docker-compose.yml
-└── Makefile
+├── package.json       # npm run up/down/...
+└── Makefile           # обёртка над теми же командами
 ```
 
 ## Лицензия

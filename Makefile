@@ -1,25 +1,32 @@
-.PHONY: up down build logs test tidy web-dev init
+.PHONY: up down build logs test tidy web-dev init down-volumes
 
 init:
-	cp -n .env.example .env || true
+	node scripts/init.mjs
 
 up:
-	docker compose up -d --build
+	node scripts/compose.mjs up -d --build
 
 down:
-	docker compose down
+	node scripts/compose.mjs down
+
+down-volumes:
+	node scripts/compose.mjs down -v
 
 build:
-	docker compose build
+	node scripts/compose.mjs build
 
 logs:
-	docker compose logs -f
+	node scripts/compose.mjs logs -f
 
 web-dev:
-	cd web && npm install && npm run dev
+	npm --prefix web install
+	npm --prefix web run dev
 
 tidy:
 	go mod tidy
 
 test:
 	go test ./...
+
+build-go:
+	go build ./...

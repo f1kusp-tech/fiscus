@@ -1,0 +1,23 @@
+{
+  "name": "fiscus",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Personal finance platform — dev tooling",
+  "type": "module",
+  "scripts": {
+    "init": "node scripts/init.mjs",
+    "up": "node scripts/compose.mjs up -d --build",
+    "down": "node scripts/compose.mjs down",
+    "down:volumes": "node scripts/compose.mjs down -v",
+    "build": "node scripts/compose.mjs build",
+    "logs": "node scripts/compose.mjs logs -f",
+    "test": "go test ./...",
+    "build:go": "go build ./...",
+    "tidy": "go mod tidy",
+    "web:dev": "npm --prefix web install && npm --prefix web run dev",
+    "web:build": "npm --prefix web ci && npm --prefix web run build"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
